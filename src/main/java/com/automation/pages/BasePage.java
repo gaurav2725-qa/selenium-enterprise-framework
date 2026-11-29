@@ -41,7 +41,7 @@ public class BasePage {
         wait.until(ExpectedConditions.visibilityOf(element));
         element.clear();
         element.sendKeys(text);
-        logger.info("Typed '{}' into element", text);
+        logger.info("Typed into element");
     }
 
     protected String getText(WebElement element) {

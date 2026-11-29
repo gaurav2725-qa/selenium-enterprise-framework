@@ -25,9 +25,9 @@ public class LoginPage extends BasePage {
     private WebElement errorMessage;
 
     // ── Actions ───────────────────────────────────────────────
-    @Step("Enter username: {username}")
+    @Step("Enter username")
     public LoginPage enterUsername(String username) {
-        logger.info("Entering username: {}", username);
+        logger.info("Entering username");
         type(usernameField, username);
         return this;
     }
@@ -46,7 +46,7 @@ public class LoginPage extends BasePage {
         return new HomePage();
     }
 
-    @Step("Login with username: {username}")
+    @Step("Login with configured credentials")
     public HomePage loginAs(String username, String password) {
         return enterUsername(username)
                 .enterPassword(password)
