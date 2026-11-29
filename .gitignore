@@ -40,5 +40,6 @@ build/
 allure-results/
 allure-report/
 logs/
+screenshots/
 *.log
 .idea/awsToolkit.xml
