@@ -3,6 +3,7 @@ package com.automation.pages;
 import io.qameta.allure.Step;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -41,7 +42,8 @@ public class HomePage extends BasePage {
     @Step("Click logout")
     public LoginPage logout() {
         logger.info("Logging out");
-        click(logoutButton);
+        wait.until(ExpectedConditions.visibilityOf(successMessage));
+        clickWithJS(logoutButton);
         return new LoginPage();
     }
 }

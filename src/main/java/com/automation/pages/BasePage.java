@@ -3,6 +3,7 @@ package com.automation.pages;
 import com.automation.driver.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -51,8 +52,9 @@ public class BasePage {
 
     protected boolean isDisplayed(WebElement element) {
         try {
-            return element.isDisplayed();
-        } catch (Exception e) {
+            wait.until(ExpectedConditions.visibilityOf(element));
+            return true;
+        } catch (TimeoutException e) {
             return false;
         }
     }

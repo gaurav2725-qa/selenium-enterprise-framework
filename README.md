@@ -1,30 +1,34 @@
 # Selenium Enterprise Framework
 
 Java UI automation framework using Selenium WebDriver, TestNG, and Allure
-against the public demo login page configured in `config.properties`.
+against the local login fixture in the Cypress E2E repository.
 
 ## Requirements
 
 - Java 17
 - Maven
 - Chrome
-- Valid demo-account credentials for the configured application
+- Node.js and npm for the local fixture
 
 ## Configuration
 
-Set `APP_USERNAME` and `APP_PASSWORD` in the shell before running tests. Java
-reads process environment variables directly; copying `.env.example` to `.env`
-does not load it automatically.
+The framework uses local fixture URL and demo credentials by default; no
+external account is required. Start the fixture in another terminal:
 
 ```powershell
-$env:APP_USERNAME = "<demo username>"
-$env:APP_PASSWORD = "<demo password>"
+Set-Location ..\cypress-e2e-framework
+npm ci
+npm run start:fixture
 ```
 
-## Run
+Then, in this project, run:
 
 ```powershell
-mvn clean test
+mvn test
 ```
 
-Failure screenshots and logs are generated under `screenshots/` and `logs/`.
+The default browser is headless. Override `APP_URL`, `APP_USERNAME`,
+`APP_PASSWORD`, `BROWSER`, or `HEADLESS` through environment variables for an
+authorized target. Java does not load `.env` files automatically. Stop the
+fixture with Ctrl+C after the run. Failure screenshots and logs are generated
+under `screenshots/` and `logs/`.

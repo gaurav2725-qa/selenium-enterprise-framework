@@ -9,8 +9,11 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 @Feature("Login")
 public class LoginTest extends BaseTest {
@@ -70,10 +73,12 @@ public class LoginTest extends BaseTest {
                 .loginAs(username, password)
                 .logout();
 
-        Assert.assertEquals(
-                driver.getCurrentUrl(),
-                "https://the-internet.herokuapp.com/login",
-                "Should redirect to login page after logout"
-        );
+        String loginUrl = ConfigManager.getInstance().get("app.url");
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(currentDriver ->
+                        currentDriver.getCurrentUrl().startsWith(loginUrl));
+        Assert.assertTrue(
+                driver.getCurrentUrl().startsWith(loginUrl),
+                "Should redirect to the configured login page after logout");
     }
 }
