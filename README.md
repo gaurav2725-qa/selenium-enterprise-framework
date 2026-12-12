@@ -27,6 +27,9 @@ Then, in this project, run:
 mvn test
 ```
 
+The GitHub Actions workflow starts the same public fixture and runs the suite
+with headless Chrome; no external account or secret is required.
+
 The default browser is headless. Override `APP_URL`, `APP_USERNAME`,
 `APP_PASSWORD`, `BROWSER`, or `HEADLESS` through environment variables for an
 authorized target. Java does not load `.env` files automatically. Stop the
