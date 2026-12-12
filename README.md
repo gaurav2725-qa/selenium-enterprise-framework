@@ -3,6 +3,20 @@
 Java UI automation framework using Selenium WebDriver, TestNG, and Allure
 against the local login fixture in the Cypress E2E repository.
 
+## Description and workflow
+
+**Description:** A Java Selenium WebDriver, TestNG, and Allure UI test project that exercises the shared
+local login fixture.
+
+**Workflow:**
+1. Start the shared fixture from the sibling Cypress repository.
+2. Run the TestNG suite with headless Chrome against the configured fixture URL.
+3. Review screenshots and logs after failures; CI starts the fixture and browser
+   automatically.
+
+**Run and validate:** Start the fixture with `npm run start:fixture` in `..\cypress-e2e-framework`, then
+   run `mvn test` here.
+
 ## Requirements
 
 - Java 17
